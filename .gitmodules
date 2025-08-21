@@ -4,3 +4,6 @@
 [submodule "ThirdParty/linenoise"]
 	path = ThirdParty/linenoise
 	url = https://github.com/antirez/linenoise.git
+[submodule "ThirdParty/pybind11"]
+	path = ThirdParty/pybind11
+	url = https://github.com/pybind/pybind11

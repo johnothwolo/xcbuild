@@ -49,7 +49,7 @@ endif ()
 if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC" OR "${CMAKE_CXX_SIMULATE_ID}" STREQUAL "MSVC")
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /GR-")
 elseif ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang" OR "${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-rtti -fno-exceptions")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}") # -fno-rtti -fno-exceptions") # FIXME: debug rtti problem with GoogleTest 
 else ()
   message(WARNING "Compiler not supported to disable exceptions and RTTI.")
 endif ()
@@ -102,6 +102,16 @@ if (BUILD_TESTING)
     add_test(NAME "${TARGET_NAME}" COMMAND "${TARGET_NAME}")
   endfunction ()
 endif ()
+
+
+
+# force python3
+execute_process( COMMAND "which" python3
+                 OUTPUT_VARIABLE PYTHON_EXECUTABLE
+                 OUTPUT_STRIP_TRAILING_WHITESPACE )
+
+add_subdirectory(ThirdParty/sqlitemodern)
+add_subdirectory(ThirdParty/pybind11)
 
 add_subdirectory(Libraries)
 add_subdirectory(Specifications)
